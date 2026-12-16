@@ -28,7 +28,7 @@ after(async () => {
   }
 });
 
-describe("Lama Blog API routes & authorization", () => {
+describe("Oyelabs Blog API routes & authorization", () => {
   it("GET /api/posts returns posts from DB", async () => {
     const sampleRows = [
       {

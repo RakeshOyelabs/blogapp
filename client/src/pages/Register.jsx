@@ -100,10 +100,10 @@ export default function Register() {
     <div className="auth">
       <div className="auth__card">
         <Link to="/" className="auth__brand">
-          Lama Blog
+          Oyelabs Blog
         </Link>
         <h1>Register</h1>
-        <p className="auth__subtitle">Create an author account to publish on Lama Blog.</p>
+        <p className="auth__subtitle">Create an author account to publish on Oyelabs Blog.</p>
 
         {error && (
           <div className="alert alert--error" role="alert">

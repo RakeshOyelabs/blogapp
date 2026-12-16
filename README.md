@@ -1,4 +1,4 @@
-# Lama Blog — Full-Stack Editorial Blog
+# Oyelabs Blog — Full-Stack Editorial Blog
 
 Full-stack blog application built with **React**, **React Router 6**, **Axios**, **SCSS**, **Node.js**, **Express**, **JWT (HTTP-only cookies)**, **Multer**, and **MySQL**.
 

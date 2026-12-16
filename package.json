@@ -1,8 +1,8 @@
 {
-  "name": "lama-blog",
+  "name": "oyelabs-blog",
   "version": "1.0.0",
   "private": true,
-  "description": "Full-stack Lama Blog application (React + Express + MySQL)",
+  "description": "Full-stack Oyelabs Blog application (React + Express + MySQL)",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.js",

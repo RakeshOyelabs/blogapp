@@ -56,7 +56,7 @@ export default function Login() {
     <div className="auth">
       <div className="auth__card">
         <Link to="/" className="auth__brand">
-          Lama Blog
+          Oyelabs Blog
         </Link>
         <h1>Login</h1>
         <p className="auth__subtitle">Welcome back. Sign in to write and manage your stories.</p>

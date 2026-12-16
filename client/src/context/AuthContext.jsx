@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/axios";
 
-const STORAGE_KEY = "lama_blog_user";
+const STORAGE_KEY = "oyelabs_blog_user";
 
 export const AuthContext = createContext(null);
 

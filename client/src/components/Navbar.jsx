@@ -24,7 +24,7 @@ export default function Navbar() {
         <Link className="navbar__logo" to="/" onClick={() => setMobileOpen(false)}>
           <span className="navbar__logo-circle" aria-hidden="true" />
           <span className="navbar__logo-stack">
-            <span className="navbar__logo-text">Lama Blog</span>
+            <span className="navbar__logo-text">Oyelabs Blog</span>
             <span className="navbar__logo-sub">ART &amp; TECHNOLOGY</span>
           </span>
         </Link>

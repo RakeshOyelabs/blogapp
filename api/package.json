@@ -1,7 +1,7 @@
 {
-  "name": "lama-blog-api",
+  "name": "oyelabs-blog-api",
   "version": "1.0.0",
-  "description": "Backend REST API for Lama Blog (Express + MySQL + JWT)",
+  "description": "Backend REST API for Oyelabs Blog (Express + MySQL + JWT)",
   "type": "module",
   "main": "index.js",
   "scripts": {

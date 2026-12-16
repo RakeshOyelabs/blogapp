@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: lama-blog-api
+    name: oyelabs-blog-api
     runtime: node
     rootDir: api
     buildCommand: npm install
@@ -29,7 +29,7 @@ services:
         value: "true"
 
   - type: web
-    name: lama-blog-client
+    name: oyelabs-blog-client
     runtime: static
     rootDir: client
     buildCommand: npm install && npm run build

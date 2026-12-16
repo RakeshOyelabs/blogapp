@@ -28,7 +28,7 @@ export default function Write() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const draftKey = `lama_blog_draft_${currentUser?.id || "anon"}_${editId || "new"}`;
+  const draftKey = `oyelabs_blog_draft_${currentUser?.id || "anon"}_${editId || "new"}`;
 
   useEffect(() => {
     if (editId) return;

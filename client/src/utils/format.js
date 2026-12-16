@@ -66,6 +66,6 @@ export function formatFullDate(dateString) {
 }
 
 export function getInitials(name) {
-  if (!name) return "LB";
+  if (!name) return "OY";
   return name.slice(0, 2).toUpperCase();
 }

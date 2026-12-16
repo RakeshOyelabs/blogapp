@@ -104,7 +104,7 @@ app.use(errorHandler);
 
 if (process.env.NODE_ENV !== "test") {
   app.listen(PORT, async () => {
-    console.log(`Lama Blog API listening on http://localhost:${PORT}`);
+    console.log(`Oyelabs Blog API listening on http://localhost:${PORT}`);
     try {
       await checkDatabaseConnection();
       console.log("MySQL connection verified.");
