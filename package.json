@@ -1,0 +1,14 @@
+{
+  "name": "lama-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Lama Blog application (React + Express + MySQL)",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "start": "node scripts/dev.js",
+    "seed": "npm --prefix api run seed",
+    "build": "npm --prefix client run build",
+    "install:all": "npm --prefix api install && npm --prefix client install"
+  }
+}
