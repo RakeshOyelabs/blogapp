@@ -1,3 +1,6 @@
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -12,6 +15,11 @@ import { errorHandler } from "./middleware/errorHandler.js";
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const CLIENT_DIST_DIR = path.resolve(__dirname, "../client/dist");
+const CLIENT_INDEX_FILE = path.join(CLIENT_DIST_DIR, "index.html");
+
 const app = express();
 const PORT = Number(process.env.PORT) || 8800;
 
@@ -25,6 +33,16 @@ const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: "cross-origin" },
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+        imgSrc: ["'self'", "data:", "blob:", "https:", "http:"],
+        connectSrc: ["'self'", ...allowedOrigins],
+      },
+    },
   })
 );
 
@@ -66,6 +84,16 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api", (_req, res) => {
   res.status(404).json({ message: "API endpoint not found." });
 });
+
+if (fs.existsSync(CLIENT_INDEX_FILE)) {
+  app.use(express.static(CLIENT_DIST_DIR));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api") || req.path.startsWith("/uploads")) {
+      return next();
+    }
+    return res.sendFile(CLIENT_INDEX_FILE);
+  });
+}
 
 app.use(errorHandler);
 
