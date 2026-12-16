@@ -47,16 +47,21 @@ app.use(
 );
 
 app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin) return callback(null, true);
-      const normalized = origin.replace(/\/+$/, "");
-      if (allowedOrigins.includes(normalized)) {
-        return callback(null, true);
-      }
-      return callback(new Error("Not allowed by CORS"));
-    },
-    credentials: true,
+  cors((req, callback) => {
+    const origin = req.header("Origin");
+    if (!origin) {
+      return callback(null, { origin: true, credentials: true });
+    }
+    const normalized = origin.replace(/\/+$/, "");
+    const reqHost = req.header("X-Forwarded-Host") || req.header("Host");
+    const isSameHost =
+      reqHost &&
+      (normalized === `https://${reqHost}` || normalized === `http://${reqHost}`);
+
+    if (isSameHost || allowedOrigins.includes(normalized)) {
+      return callback(null, { origin: true, credentials: true });
+    }
+    return callback(new Error("Not allowed by CORS"));
   })
 );
 
